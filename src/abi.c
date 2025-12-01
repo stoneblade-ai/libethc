@@ -814,6 +814,8 @@ int eth_abi_bytes_ext(struct eth_abi *abi, uint8_t **bytes, size_t *len, size_t 
     /* read the length */
     ethc_abi_buf_pr64(blen, cframebuf, dyoffset);
 
+    if (blen > 32) return false;
+
     buf = (uint8_t*)malloc(blen);
     if (buf == NULL)
       return -1;
